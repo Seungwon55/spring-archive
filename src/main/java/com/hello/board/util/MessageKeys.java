@@ -1,9 +1,15 @@
 package com.hello.board.util;
 
+/**
+ * 공통 메시지 키 상수를 관리하는 유틸 클래스
+ */
 public final class MessageKeys {
 
     // Validation 메시징
     public static final String REQUEST_VALIDATION_FAILED = "{request.validation.failed}";
+
+    // Exception 메시징
+    public static final String CUSTOM_EXCEPTION = "custom.exception";
 
     // 유틸 클래스 생성자 접근 제한
     private MessageKeys() {}
