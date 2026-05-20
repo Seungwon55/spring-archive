@@ -1,17 +1,19 @@
 package com.hello.board.controller;
 
 import com.hello.board.dto.request.SearchCondition;
+import com.hello.board.dto.response.BoardDetailResponse;
 import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import static com.hello.board.util.MessageKeys.BOARD_DETAIL_SUCCESS;
+import static com.hello.board.util.MessageKeys.BOARD_LIST_SUCCESS;
 
 @RestController
 @RequestMapping("/board")
@@ -19,15 +21,30 @@ import org.springframework.web.bind.annotation.RestController;
 public class BoardController {
 
     private final BoardService boardService;
+    private final MessageSourceAccessor messageSourceAccessor;
 
+    /* 게시물 목록 조회 */
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<BoardResponse>>> boardList(
             @ModelAttribute SearchCondition sc
     ) {
         PageResponse<BoardResponse> boardList = boardService.getBoardList(sc);
 
-        String message = "게시물 리스트 조회 성공";
+        String message = messageSourceAccessor.getMessage(BOARD_LIST_SUCCESS);
 
         return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message, boardList));
+    }
+
+    /* bno 통한 게시글, 해당 댓글 목록 조회 */
+    @GetMapping("/{bno}")
+    public ResponseEntity<ApiResponse<BoardDetailResponse>> boardDetail(
+            @PathVariable Integer bno,
+            @RequestParam(defaultValue = "1") int page
+    ) {
+        BoardDetailResponse boardDetail = boardService.getBoardDetailByBno(bno, page);
+
+        String message = messageSourceAccessor.getMessage(BOARD_DETAIL_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message, boardDetail));
     }
 }

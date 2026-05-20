@@ -11,6 +11,10 @@ public final class MessageKeys {
     // Exception 메시징
     public static final String CUSTOM_EXCEPTION = "custom.exception";
 
+    // 게시판
+    public static final String BOARD_LIST_SUCCESS = "board.list.success";
+    public static final String BOARD_DETAIL_SUCCESS = "board.detail.success";
+
     // 유틸 클래스 생성자 접근 제한
     private MessageKeys() {}
 }
