@@ -6,6 +6,7 @@ import com.hello.board.entity.Board;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -40,4 +41,13 @@ public interface BoardRepository extends JpaRepository<Board, Integer> {
     WHERE b.bno = :bno
 """)
     BoardResponse findBoardByBno(@Param("bno") Integer bno);
+
+    /* 게시물 조회 시 조회 수 증가 */
+    @Modifying
+    @Query(value = """
+    UPDATE Board b
+    SET b.viewCnt = b.viewCnt + 1
+    WHERE b.bno = :bno
+""")
+    void increaseViewCnt(@Param("bno") Integer bno);
 }

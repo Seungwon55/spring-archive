@@ -6,6 +6,7 @@ import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
@@ -39,9 +40,11 @@ public class BoardController {
     @GetMapping("/{bno}")
     public ResponseEntity<ApiResponse<BoardDetailResponse>> boardDetail(
             @PathVariable Integer bno,
-            @RequestParam(defaultValue = "1") int page
+            @RequestParam(defaultValue = "1") int page,
+            HttpServletRequest request
     ) {
-        BoardDetailResponse boardDetail = boardService.getBoardDetailByBno(bno, page);
+        String clientIp = request != null ? request.getRemoteAddr() : "UNKNOWN";
+        BoardDetailResponse boardDetail = boardService.getBoardDetailByBno(bno, page, clientIp);
 
         String message = messageSourceAccessor.getMessage(BOARD_DETAIL_SUCCESS);
 

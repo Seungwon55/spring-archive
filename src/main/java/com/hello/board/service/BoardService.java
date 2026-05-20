@@ -11,5 +11,5 @@ public interface BoardService {
     PageResponse<BoardResponse> getBoardList(SearchCondition sc);
 
     /* bno 통한 게시글, 해당 댓글 목록 조회 */
-    BoardDetailResponse getBoardDetailByBno(Integer bno, int page);
+    BoardDetailResponse getBoardDetailByBno(Integer bno, int page, String clientIp);
 }
