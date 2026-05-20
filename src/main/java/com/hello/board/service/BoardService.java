@@ -1,10 +1,15 @@
 package com.hello.board.service;
 
 import com.hello.board.dto.request.SearchCondition;
+import com.hello.board.dto.response.BoardDetailResponse;
 import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.response.PageResponse;
 
 public interface BoardService {
 
+    /* 게시물 목록 조회 */
     PageResponse<BoardResponse> getBoardList(SearchCondition sc);
+
+    /* bno 통한 게시글, 해당 댓글 목록 조회 */
+    BoardDetailResponse getBoardDetailByBno(Integer bno, int page);
 }
