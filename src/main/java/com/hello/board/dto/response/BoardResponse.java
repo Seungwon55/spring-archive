@@ -1,6 +1,7 @@
 package com.hello.board.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.ToString;
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
 
 @Getter @ToString
 @AllArgsConstructor
+@JsonPropertyOrder({"bno", "title", "memberName", "regDate", "viewCnt"})
 public class BoardResponse {
 
     private Integer bno;
