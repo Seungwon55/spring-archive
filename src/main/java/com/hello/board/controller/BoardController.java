@@ -61,11 +61,25 @@ public class BoardController {
             @ModelAttribute BoardRequest boardRequest,
             HttpSession session
     ) {
-        Integer memberId = sessionManager.getSessionInfo(session);
-        boardService.createBoard(boardRequest, memberId);
+        Integer sessionInfo = sessionManager.getSessionInfo(session);
+        boardService.createBoard(boardRequest, sessionInfo);
 
         String message = messageSourceAccessor.getMessage(BOARD_CREATE_SUCCESS);
 
         return ResponseEntity.ok(ApiResponse.success(HttpStatus.CREATED, message));
+    }
+
+    /* 게시물 삭제 */
+    @DeleteMapping("/{bno}")
+    public ResponseEntity<ApiResponse<Void>> deleteBoard(
+            @PathVariable Integer bno,
+            HttpSession session
+    ) {
+        Integer sessionInfo = sessionManager.getSessionInfo(session);
+        boardService.deleteBoard(bno, sessionInfo);
+
+        String message = messageSourceAccessor.getMessage(BOARD_DELETE_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message));
     }
 }

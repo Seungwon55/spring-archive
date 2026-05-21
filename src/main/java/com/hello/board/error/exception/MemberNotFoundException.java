@@ -6,7 +6,7 @@ import static com.hello.board.util.MessageKeys.MEMBER_NOT_FOUND_EXCEPTION;
 
 public class MemberNotFoundException extends AbstractCustomException {
 
-    private Integer memberId;
+    private final Integer memberId;
 
     public MemberNotFoundException(Integer memberId) {
         super(MEMBER_NOT_FOUND_EXCEPTION);
@@ -25,6 +25,6 @@ public class MemberNotFoundException extends AbstractCustomException {
 
     @Override
     public HttpStatus getStatus() {
-        return HttpStatus.UNAUTHORIZED;
+        return HttpStatus.NOT_FOUND;
     }
 }

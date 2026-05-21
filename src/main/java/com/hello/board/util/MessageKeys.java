@@ -14,14 +14,19 @@ public final class MessageKeys {
 
     // 예외
     public static final String CUSTOM_EXCEPTION = "custom.exception";
+
     public static final String MEMBER_NOT_FOUND_EXCEPTION = "member.not.found.exception";
     public static final String MEMBER_LOGIN_FAILED_EXCEPTION = "member.login.failed.exception";
     public static final String MEMBER_LOGIN_REQUIRED_EXCEPTION = "member.login.required.exception";
+
+    public static final String BOARD_NOT_FOUND_EXCEPTION = "board.not.found.exception";
+    public static final String BOARD_ACCESS_DENIED_EXCEPTION = "board.access.denied.exception";
 
     // 게시판
     public static final String BOARD_LIST_SUCCESS = "board.list.success";
     public static final String BOARD_DETAIL_SUCCESS = "board.detail.success";
     public static final String BOARD_CREATE_SUCCESS = "board.create.success";
+    public static final String BOARD_DELETE_SUCCESS = "board.delete.success";
 
     // 회원
     public static final String MEMBER_LOGIN_SUCCESS = "member.login.success";

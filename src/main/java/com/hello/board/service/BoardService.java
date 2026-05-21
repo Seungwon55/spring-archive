@@ -16,4 +16,7 @@ public interface BoardService {
 
     /* 게시물 생성 */
     void createBoard(BoardRequest boardRequest, Integer memberId);
+
+    /* 게시물 삭제 */
+    void deleteBoard(Integer bno, Integer memberId);
 }

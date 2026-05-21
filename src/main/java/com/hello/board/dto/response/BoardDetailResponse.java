@@ -1,6 +1,7 @@
 package com.hello.board.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.hello.board.entity.Board;
 import com.hello.board.response.PageResponse;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -23,14 +24,14 @@ public class BoardDetailResponse {
     private int viewCnt;
     private PageResponse<CommentResponse> boardCommentList;
 
-    public static BoardDetailResponse getBoardDetailResponse(BoardResponse boardResponse, Page<CommentResponse> commentList) {
+    public static BoardDetailResponse getBoardDetailResponse(Board board, Page<CommentResponse> commentList) {
         return new BoardDetailResponse(
-                boardResponse.getBno(),
-                boardResponse.getTitle(),
-                boardResponse.getContent(),
-                boardResponse.getMemberName(),
-                boardResponse.getRegDate(),
-                boardResponse.getViewCnt(),
+                board.getBno(),
+                board.getTitle(),
+                board.getContent(),
+                board.getMember().getName(),
+                board.getRegDate(),
+                board.getViewCnt(),
                 PageResponse.getPageResponse(commentList)
         );
     }

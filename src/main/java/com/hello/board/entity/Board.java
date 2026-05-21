@@ -1,5 +1,6 @@
 package com.hello.board.entity;
 
+import com.hello.board.error.exception.BoardAccessDeniedException;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -50,5 +51,11 @@ public class Board {
         List<Board> boardList = member.getBoardList();
         if (!boardList.contains(this))
             boardList.add(this);
+    }
+
+    /* 해당 회원 검증 */
+    public void validateOwner(Integer loginMemberId) {
+        if (!this.member.getMemberId().equals(loginMemberId))
+            throw new BoardAccessDeniedException(this.member.getMemberId(), loginMemberId);
     }
 }

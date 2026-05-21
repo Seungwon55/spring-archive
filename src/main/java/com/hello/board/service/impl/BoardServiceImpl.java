@@ -7,6 +7,7 @@ import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.dto.response.CommentResponse;
 import com.hello.board.entity.Board;
 import com.hello.board.entity.Member;
+import com.hello.board.error.exception.BoardNotFoundException;
 import com.hello.board.error.exception.LoginRequiredException;
 import com.hello.board.error.exception.MemberNotFoundException;
 import com.hello.board.repository.BoardRepository;
@@ -58,14 +59,16 @@ public class BoardServiceImpl implements BoardService {
             boardRepository.increaseViewCnt(bno);
 
         // 게시물 조회
-        BoardResponse boardResponse = boardRepository.findBoardByBno(bno);
+        Board board = boardRepository.findByBno(bno)
+                .orElseThrow(() -> new BoardNotFoundException(bno));
+
 
         // 댓글 목록 조회
         Pageable pageable = PageRequest.of(page - 1, COMMENT_SIZE);
         Page<CommentResponse> commentList = commentRepository.findCommentList(bno, pageable);
 
         // 게시물과 해당 댓글 목록 반환
-        return BoardDetailResponse.getBoardDetailResponse(boardResponse, commentList);
+        return BoardDetailResponse.getBoardDetailResponse(board, commentList);
     }
 
     /* 게시물 생성 */
@@ -88,6 +91,20 @@ public class BoardServiceImpl implements BoardService {
 
         // 게시물 생성
         boardRepository.save(board);
+    }
+
+    /* 게시물 삭제 */
+    @Override
+    public void deleteBoard(Integer bno, Integer memberId) {
+        // bno 통한 board 조회
+        Board board = boardRepository.findByBno(bno)
+                .orElseThrow(() -> new BoardNotFoundException(bno));
+
+        // 해당 게시물 작성자 일치 확인
+        board.validateOwner(memberId);
+
+        // 게시물 삭제
+        boardRepository.delete(board);
     }
 
 

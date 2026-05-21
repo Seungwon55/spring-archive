@@ -10,6 +10,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Optional;
+
 public interface BoardRepository extends JpaRepository<Board, Integer> {
 
     /* 게시물 리스트 조회 */
@@ -33,17 +35,13 @@ public interface BoardRepository extends JpaRepository<Board, Integer> {
     Page<BoardResponse> findBoardListBySc(@Param("sc") SearchCondition sc, Pageable pageable);
 
     /* bno 통한 특정 게시물 조회 */
-    @Query(value = """
-    SELECT new com.hello.board.dto.response.BoardResponse(
-        b.bno, b.title, b.content, b.member.name, b.regDate, b.viewCnt
-    )
-    FROM Board b
-    WHERE b.bno = :bno
-""")
-    BoardResponse findBoardByBno(@Param("bno") Integer bno);
+    Optional<Board> findByBno(Integer bno);
 
     /* 게시물 조회 시 조회 수 증가 */
-    @Modifying
+    @Modifying(
+            flushAutomatically = true, // 실행 전 영속성 컨텍스트 DB에 반영
+            clearAutomatically = true  // 실행 후 영속성 컨텍스트 초기화
+    )
     @Query(value = """
     UPDATE Board b
     SET b.viewCnt = b.viewCnt + 1
