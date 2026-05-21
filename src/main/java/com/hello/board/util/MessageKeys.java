@@ -12,8 +12,10 @@ public final class MessageKeys {
     // Validation 메시징
     public static final String REQUEST_VALIDATION_FAILED = "{request.validation.failed}";
 
-    // Exception 메시징
+    // 예외
     public static final String CUSTOM_EXCEPTION = "custom.exception";
+    public static final String MEMBER_NOT_FOUND_EXCEPTION = "member.not.found.exception";
+    public static final String MEMBER_LOGIN_FAILED_EXCEPTION = "member.login.failed.exception";
 
     // 게시판
     public static final String BOARD_LIST_SUCCESS = "board.list.success";

@@ -3,6 +3,7 @@ package com.hello.board.error.handler;
 import com.hello.board.error.exception.AbstractCustomException;
 import com.hello.board.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -18,6 +19,7 @@ import static com.hello.board.util.MessageKeys.CUSTOM_EXCEPTION;
 @RestControllerAdvice("com.hello.board.controller")
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RequiredArgsConstructor
+@Slf4j
 public class CustomExceptionHandler {
 
     private final MessageSourceAccessor messageSourceAccessor;
@@ -25,6 +27,7 @@ public class CustomExceptionHandler {
     // 사용자 정의 예외 처리
     @ExceptionHandler(AbstractCustomException.class)
     public ResponseEntity<ApiResponse<Void>> handleCustomException(AbstractCustomException e) {
+        log.error("예외 : {}", e.getMessage(), e);
 
         String message = messageSourceAccessor.getMessage(e.getMessageKey(), e.getArguments(), CUSTOM_EXCEPTION);
 

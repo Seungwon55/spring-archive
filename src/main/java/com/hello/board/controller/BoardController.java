@@ -42,7 +42,7 @@ public class BoardController {
             @RequestParam(defaultValue = "1") int page,
             HttpServletRequest request
     ) {
-        String clientIp = request != null ? request.getRemoteAddr() : "UNKNOWN";
+        String clientIp = request != null ? request.getRemoteAddr() : "UnKnown";
         BoardDetailResponse boardDetail = boardService.getBoardDetailByBno(bno, page, clientIp);
 
         String message = messageSourceAccessor.getMessage(BOARD_DETAIL_SUCCESS);

@@ -7,6 +7,7 @@ import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.dto.response.CommentResponse;
 import com.hello.board.entity.Board;
 import com.hello.board.entity.Member;
+import com.hello.board.error.exception.MemberNotFoundException;
 import com.hello.board.repository.BoardRepository;
 import com.hello.board.repository.CommentRepository;
 import com.hello.board.repository.MemberRepository;
@@ -72,7 +73,7 @@ public class BoardServiceImpl implements BoardService {
 
         // 회원 조회
         Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new RuntimeException("해당 회원 없음")); // ########## 사용자 정의 예외 생성
+                .orElseThrow(() -> new MemberNotFoundException(memberId));
 
         // 새로운 게시물 entity 생성
         Board board = Board.builder()
