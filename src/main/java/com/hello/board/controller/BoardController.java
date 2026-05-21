@@ -8,6 +8,7 @@ import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
+import com.hello.board.util.SessionManager;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ import static com.hello.board.util.MessageKeys.*;
 public class BoardController {
 
     private final BoardService boardService;
+    private final SessionManager sessionManager;
     private final MessageSourceAccessor messageSourceAccessor;
 
     /* 게시물 목록 조회 */
@@ -59,7 +61,7 @@ public class BoardController {
             @ModelAttribute BoardRequest boardRequest,
             HttpSession session
     ) {
-        Integer memberId = (Integer) session.getAttribute(SESSION_LOGIN_MEMBERID);
+        Integer memberId = sessionManager.getSessionInfo(session);
         boardService.createBoard(boardRequest, memberId);
 
         String message = messageSourceAccessor.getMessage(BOARD_CREATE_SUCCESS);

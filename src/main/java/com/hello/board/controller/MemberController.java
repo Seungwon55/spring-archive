@@ -5,6 +5,7 @@ import com.hello.board.dto.request.MemberRequest;
 import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.service.MemberService;
+import com.hello.board.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.support.MessageSourceAccessor;
@@ -21,6 +22,7 @@ import static com.hello.board.util.MessageKeys.*;
 public class MemberController {
 
     private final MemberService memberService;
+    private final SessionManager sessionManager;
     private final MessageSourceAccessor messageSourceAccessor;
 
     /* 로그인 */
@@ -30,7 +32,7 @@ public class MemberController {
             HttpSession session
     ) {
         MemberResponse memberResponse = memberService.login(loginRequest);
-        session.setAttribute(SESSION_LOGIN_MEMBERID, memberResponse.getMemberId()); // 세션을 통한 로그인 설정
+        sessionManager.login(session, memberResponse.getMemberId()); // 세션을 통한 로그인 설정
 
         String message = messageSourceAccessor.getMessage(MEMBER_LOGIN_SUCCESS);
 
@@ -42,7 +44,7 @@ public class MemberController {
     public ResponseEntity<ApiResponse<Void>> logout(
             HttpSession session
     ) {
-        session.invalidate();
+        sessionManager.logout(session);
 
         String message = messageSourceAccessor.getMessage(MEMBER_LOGOUT_SUCCESS);
 
