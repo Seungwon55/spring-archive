@@ -19,4 +19,10 @@ public final class MessageKeys {
     public static final String BOARD_LIST_SUCCESS = "board.list.success";
     public static final String BOARD_DETAIL_SUCCESS = "board.detail.success";
     public static final String BOARD_CREATE_SUCCESS = "board.create.success";
+
+    // 회원
+    public static final String MEMBER_LOGIN_SUCCESS = "member.login.success";
+
+    // 세션
+    public static final String LOGIN_MEMBER = "loginMember";
 }

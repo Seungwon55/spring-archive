@@ -1,0 +1,33 @@
+package com.hello.board.service.impl;
+
+import com.hello.board.dto.request.LoginRequest;
+import com.hello.board.dto.response.MemberResponse;
+import com.hello.board.entity.Member;
+import com.hello.board.repository.MemberRepository;
+import com.hello.board.service.MemberService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
+
+@Service
+@RequiredArgsConstructor
+public class MemberServiceImpl implements MemberService {
+
+    private final MemberRepository memberRepository;
+
+    /* 로그인 */
+    @Override
+    public MemberResponse login(LoginRequest loginRequest) {
+
+        // 로그인 ID를 통한 회원 조회
+        Member member = memberRepository.findMemberByLoginId(loginRequest.getLoginId())
+                .orElseThrow(() -> new RuntimeException("해당 회원 없음")); // ########## 사용자 정의 예외 생성
+
+        // 비밀번호 확인
+        if (!Objects.equals(member.getPassword(), loginRequest.getPassword())) // ######### 시큐리티 변경
+            throw new RuntimeException("비밀번호 불일치"); // ########## 사용자 정의 예외 생성
+
+        return MemberResponse.getMemberResponse(member.getMemberId(), member.getLoginId(), member.getName());
+    }
+}
