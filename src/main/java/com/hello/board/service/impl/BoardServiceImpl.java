@@ -1,11 +1,15 @@
 package com.hello.board.service.impl;
 
+import com.hello.board.dto.request.BoardRequest;
 import com.hello.board.dto.request.SearchCondition;
 import com.hello.board.dto.response.BoardDetailResponse;
 import com.hello.board.dto.response.BoardResponse;
 import com.hello.board.dto.response.CommentResponse;
+import com.hello.board.entity.Board;
+import com.hello.board.entity.Member;
 import com.hello.board.repository.BoardRepository;
 import com.hello.board.repository.CommentRepository;
+import com.hello.board.repository.MemberRepository;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
 import com.hello.board.util.ViewTracker;
@@ -22,6 +26,7 @@ public class BoardServiceImpl implements BoardService {
 
     private final BoardRepository boardRepository;
     private final CommentRepository commentRepository;
+    private final MemberRepository memberRepository;
     private final ViewTracker viewTracker;
 
     private static final int BOARD_SIZE = 10; // 한 페이지 게시물 개수
@@ -60,4 +65,25 @@ public class BoardServiceImpl implements BoardService {
         // 게시물과 해당 댓글 목록 반환
         return BoardDetailResponse.getBoardDetailResponse(boardResponse, commentList);
     }
+
+    /* 게시물 생성 */
+    @Override
+    public void createBoard(BoardRequest boardRequest, Integer memberId) {
+
+        // 회원 조회
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new RuntimeException("해당 회원 없음")); // ########## 사용자 정의 예외 생성
+
+        // 새로운 게시물 entity 생성
+        Board board = Board.builder()
+                .title(boardRequest.getTitle())
+                .content(boardRequest.getContent())
+                .member(member)
+                .build();
+
+        // 게시물 생성
+        boardRepository.save(board);
+    }
+
+
 }

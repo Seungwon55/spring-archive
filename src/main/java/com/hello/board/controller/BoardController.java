@@ -13,8 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import static com.hello.board.util.MessageKeys.BOARD_DETAIL_SUCCESS;
-import static com.hello.board.util.MessageKeys.BOARD_LIST_SUCCESS;
+import static com.hello.board.util.MessageKeys.*;
 
 @RestController
 @RequestMapping("/board")

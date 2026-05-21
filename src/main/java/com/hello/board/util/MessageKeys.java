@@ -1,8 +1,12 @@
 package com.hello.board.util;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 공통 메시지 키 상수를 관리하는 유틸 클래스
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE) // 유틸 클래스 생성자 접근 제한
 public final class MessageKeys {
 
     // Validation 메시징
@@ -14,7 +18,5 @@ public final class MessageKeys {
     // 게시판
     public static final String BOARD_LIST_SUCCESS = "board.list.success";
     public static final String BOARD_DETAIL_SUCCESS = "board.detail.success";
-
-    // 유틸 클래스 생성자 접근 제한
-    private MessageKeys() {}
+    public static final String BOARD_CREATE_SUCCESS = "board.create.success";
 }

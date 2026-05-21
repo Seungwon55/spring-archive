@@ -1,8 +1,8 @@
 package com.hello.board.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.ToString;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -10,6 +10,7 @@ import java.util.List;
 
 @Entity
 @Getter @ToString
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Board {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,6 +26,8 @@ public class Board {
     @JoinColumn(name = "member_id")
     private Member member;
 
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime regDate;
 
     @Column(nullable = false)
@@ -32,6 +35,13 @@ public class Board {
 
     @OneToMany(mappedBy = "board")
     private List<Comment> commentList = new ArrayList<>();
+
+    @Builder
+    public Board(String title, String content, Member member) {
+        this.title = title;
+        this.content = content;
+        this.member = member;
+    }
 
     /* 연관 관계 편의 메서드 */
     public void setMember(Member member) {
