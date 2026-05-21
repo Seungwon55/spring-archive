@@ -82,4 +82,19 @@ public class BoardController {
 
         return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message));
     }
+
+    /* 게시물 수정 */
+    @PutMapping("/{bno}")
+    public ResponseEntity<ApiResponse<Void>> updateBoard(
+            @PathVariable Integer bno,
+            @ModelAttribute BoardRequest boardRequest,
+            HttpSession session
+    ) {
+        Integer sessionInfo = sessionManager.getSessionInfo(session);
+        boardService.updateBoard(bno, sessionInfo, boardRequest);
+
+        String message = messageSourceAccessor.getMessage(BOARD_UPDATE_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message));
+    }
 }

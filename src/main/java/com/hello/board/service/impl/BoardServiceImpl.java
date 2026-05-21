@@ -96,6 +96,7 @@ public class BoardServiceImpl implements BoardService {
     /* 게시물 삭제 */
     @Override
     public void deleteBoard(Integer bno, Integer memberId) {
+
         // bno 통한 board 조회
         Board board = boardRepository.findByBno(bno)
                 .orElseThrow(() -> new BoardNotFoundException(bno));
@@ -107,5 +108,19 @@ public class BoardServiceImpl implements BoardService {
         boardRepository.delete(board);
     }
 
+    /* 게시물 수정 */
+    @Override
+    @Transactional
+    public void updateBoard(Integer bno, Integer memberId, BoardRequest boardRequest) {
 
+        // board 조회
+        Board board = boardRepository.findByBno(bno)
+                .orElseThrow(() -> new BoardNotFoundException(bno));
+
+        // 해당 게시물 작성자 일치 확인
+        board.validateOwner(memberId);
+
+        // 게시물 수정
+        board.update(boardRequest);
+    }
 }

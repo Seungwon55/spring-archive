@@ -19,4 +19,7 @@ public interface BoardService {
 
     /* 게시물 삭제 */
     void deleteBoard(Integer bno, Integer memberId);
+
+    /* 게시물 수정 */
+    void updateBoard(Integer bno, Integer memberId, BoardRequest boardRequest);
 }

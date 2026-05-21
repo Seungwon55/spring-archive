@@ -1,5 +1,6 @@
 package com.hello.board.entity;
 
+import com.hello.board.dto.request.BoardRequest;
 import com.hello.board.error.exception.BoardAccessDeniedException;
 import jakarta.persistence.*;
 import lombok.*;
@@ -57,5 +58,11 @@ public class Board {
     public void validateOwner(Integer loginMemberId) {
         if (!this.member.getMemberId().equals(loginMemberId))
             throw new BoardAccessDeniedException(this.member.getMemberId(), loginMemberId);
+    }
+
+    /* 회원 정보 수정 */
+    public void update(BoardRequest boardRequest) {
+        this.title = boardRequest.getTitle();
+        this.content = boardRequest.getContent();
     }
 }

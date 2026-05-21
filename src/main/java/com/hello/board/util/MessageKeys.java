@@ -27,6 +27,7 @@ public final class MessageKeys {
     public static final String BOARD_DETAIL_SUCCESS = "board.detail.success";
     public static final String BOARD_CREATE_SUCCESS = "board.create.success";
     public static final String BOARD_DELETE_SUCCESS = "board.delete.success";
+    public static final String BOARD_UPDATE_SUCCESS = "board.update.success";
 
     // 회원
     public static final String MEMBER_LOGIN_SUCCESS = "member.login.success";
