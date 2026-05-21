@@ -1,6 +1,7 @@
 package com.hello.board.controller;
 
 import com.hello.board.dto.request.LoginRequest;
+import com.hello.board.dto.request.MemberRequest;
 import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.service.MemberService;
@@ -13,8 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.hello.board.util.MessageKeys.MEMBER_LOGIN_SUCCESS;
-import static com.hello.board.util.MessageKeys.SESSION_LOGIN_MEMBERID;
+import static com.hello.board.util.MessageKeys.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -35,5 +35,29 @@ public class MemberController {
         String message = messageSourceAccessor.getMessage(MEMBER_LOGIN_SUCCESS);
 
         return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message, memberResponse));
+    }
+
+    /* 로그아웃 */
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse<Void>> logout(
+            HttpSession session
+    ) {
+        session.invalidate();
+
+        String message = messageSourceAccessor.getMessage(MEMBER_LOGOUT_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message));
+    }
+
+    /* 회원 가입*/
+    @PostMapping("/signup")
+    public ResponseEntity<ApiResponse<Void>> signup(
+            @ModelAttribute MemberRequest memberRequest
+    ) {
+        memberService.signup(memberRequest);
+
+        String message = messageSourceAccessor.getMessage(MEMBER_SIGNUP_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.CREATED, message));
     }
 }

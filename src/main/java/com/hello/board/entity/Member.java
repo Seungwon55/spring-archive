@@ -1,16 +1,15 @@
 package com.hello.board.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.ToString;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter
-@ToString
+@Getter @ToString
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,4 +37,13 @@ public class Member {
 
     @OneToMany(mappedBy = "member")
     private List<Comment> commentList = new ArrayList<>();
+
+    @Builder
+    public Member(String loginId, String password, String name, String tel, String email) {
+        this.loginId = loginId;
+        this.password = password;
+        this.name = name;
+        this.tel = tel;
+        this.email = email;
+    }
 }

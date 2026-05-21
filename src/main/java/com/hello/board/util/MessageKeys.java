@@ -25,6 +25,8 @@ public final class MessageKeys {
 
     // 회원
     public static final String MEMBER_LOGIN_SUCCESS = "member.login.success";
+    public static final String MEMBER_LOGOUT_SUCCESS = "member.logout.success";
+    public static final String MEMBER_SIGNUP_SUCCESS = "member.signup.success";
 
     // 세션
     public static final String SESSION_LOGIN_MEMBERID = "loginMember";

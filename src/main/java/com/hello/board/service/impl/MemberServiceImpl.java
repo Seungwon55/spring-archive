@@ -1,7 +1,9 @@
 package com.hello.board.service.impl;
 
 import com.hello.board.dto.request.LoginRequest;
+import com.hello.board.dto.request.MemberRequest;
 import com.hello.board.dto.response.MemberResponse;
+import com.hello.board.entity.Board;
 import com.hello.board.entity.Member;
 import com.hello.board.error.exception.LoginFailedException;
 import com.hello.board.repository.MemberRepository;
@@ -30,5 +32,22 @@ public class MemberServiceImpl implements MemberService {
             throw new LoginFailedException();
 
         return MemberResponse.getMemberResponse(member.getMemberId(), member.getLoginId(), member.getName());
+    }
+
+    /* 회원 생성 */
+    @Override
+    public void signup(MemberRequest memberRequest) {
+
+        // 신규 회원 entity 생성
+        Member member = Member.builder()
+                .loginId(memberRequest.getLoginId())
+                .password(memberRequest.getPassword())
+                .name(memberRequest.getName())
+                .tel(memberRequest.getTel())
+                .email(memberRequest.getEmail())
+                .build();
+
+        // 회원 생성
+        memberRepository.save(member);
     }
 }
