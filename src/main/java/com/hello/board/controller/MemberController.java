@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.hello.board.util.MessageKeys.LOGIN_MEMBER;
 import static com.hello.board.util.MessageKeys.MEMBER_LOGIN_SUCCESS;
+import static com.hello.board.util.MessageKeys.SESSION_LOGIN_MEMBERID;
 
 @RestController
 @RequiredArgsConstructor
@@ -30,7 +30,7 @@ public class MemberController {
             HttpSession session
     ) {
         MemberResponse memberResponse = memberService.login(loginRequest);
-        session.setAttribute(LOGIN_MEMBER, memberResponse); // 세션을 통한 로그인 설정
+        session.setAttribute(SESSION_LOGIN_MEMBERID, memberResponse.getMemberId()); // 세션을 통한 로그인 설정
 
         String message = messageSourceAccessor.getMessage(MEMBER_LOGIN_SUCCESS);
 

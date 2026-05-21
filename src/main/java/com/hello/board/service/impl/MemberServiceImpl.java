@@ -4,7 +4,6 @@ import com.hello.board.dto.request.LoginRequest;
 import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.entity.Member;
 import com.hello.board.error.exception.LoginFailedException;
-import com.hello.board.error.exception.MemberNotFoundException;
 import com.hello.board.repository.MemberRepository;
 import com.hello.board.service.MemberService;
 import lombok.RequiredArgsConstructor;

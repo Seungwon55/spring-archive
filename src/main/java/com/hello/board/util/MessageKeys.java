@@ -16,6 +16,7 @@ public final class MessageKeys {
     public static final String CUSTOM_EXCEPTION = "custom.exception";
     public static final String MEMBER_NOT_FOUND_EXCEPTION = "member.not.found.exception";
     public static final String MEMBER_LOGIN_FAILED_EXCEPTION = "member.login.failed.exception";
+    public static final String MEMBER_ID_REQUIRED_EXCEPTION = "member.id.required.exception";
 
     // 게시판
     public static final String BOARD_LIST_SUCCESS = "board.list.success";
@@ -26,5 +27,5 @@ public final class MessageKeys {
     public static final String MEMBER_LOGIN_SUCCESS = "member.login.success";
 
     // 세션
-    public static final String LOGIN_MEMBER = "loginMember";
+    public static final String SESSION_LOGIN_MEMBERID = "loginMember";
 }

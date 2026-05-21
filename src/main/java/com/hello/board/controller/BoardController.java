@@ -1,12 +1,15 @@
 package com.hello.board.controller;
 
+import com.hello.board.dto.request.BoardRequest;
 import com.hello.board.dto.request.SearchCondition;
 import com.hello.board.dto.response.BoardDetailResponse;
 import com.hello.board.dto.response.BoardResponse;
+import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
@@ -48,5 +51,19 @@ public class BoardController {
         String message = messageSourceAccessor.getMessage(BOARD_DETAIL_SUCCESS);
 
         return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, message, boardDetail));
+    }
+
+    /* 게시물 작성 */
+    @PostMapping
+    public ResponseEntity<ApiResponse<Void>> createBoard(
+            @ModelAttribute BoardRequest boardRequest,
+            HttpSession session
+    ) {
+        Integer memberId = (Integer) session.getAttribute(SESSION_LOGIN_MEMBERID);
+        boardService.createBoard(boardRequest, memberId);
+
+        String message = messageSourceAccessor.getMessage(BOARD_CREATE_SUCCESS);
+
+        return ResponseEntity.ok(ApiResponse.success(HttpStatus.CREATED, message));
     }
 }
