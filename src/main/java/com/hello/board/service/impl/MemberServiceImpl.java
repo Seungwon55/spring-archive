@@ -3,17 +3,18 @@ package com.hello.board.service.impl;
 import com.hello.board.dto.request.LoginRequest;
 import com.hello.board.dto.request.MemberRequest;
 import com.hello.board.dto.response.MemberResponse;
-import com.hello.board.entity.Board;
 import com.hello.board.entity.Member;
 import com.hello.board.error.exception.LoginFailedException;
 import com.hello.board.repository.MemberRepository;
 import com.hello.board.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
 @Service
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class MemberServiceImpl implements MemberService {
 
@@ -36,6 +37,7 @@ public class MemberServiceImpl implements MemberService {
 
     /* 회원 생성 */
     @Override
+    @Transactional
     public void signup(MemberRequest memberRequest) {
 
         // 신규 회원 entity 생성

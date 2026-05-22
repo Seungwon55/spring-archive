@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class BoardServiceImpl implements BoardService {
 
@@ -73,6 +74,7 @@ public class BoardServiceImpl implements BoardService {
 
     /* 게시물 생성 */
     @Override
+    @Transactional
     public void createBoard(BoardRequest boardRequest, Integer memberId) {
         // 로그인하지 않은 사용자 처리
         if (memberId == null)
@@ -95,6 +97,7 @@ public class BoardServiceImpl implements BoardService {
 
     /* 게시물 삭제 */
     @Override
+    @Transactional
     public void deleteBoard(Integer bno, Integer memberId) {
 
         // bno 통한 board 조회
