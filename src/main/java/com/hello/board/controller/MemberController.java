@@ -7,6 +7,7 @@ import com.hello.board.response.ApiResponse;
 import com.hello.board.service.MemberService;
 import com.hello.board.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
@@ -28,7 +29,7 @@ public class MemberController {
     /* 로그인 */
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<MemberResponse>> login(
-            @ModelAttribute LoginRequest loginRequest,
+            @Valid @ModelAttribute LoginRequest loginRequest,
             HttpSession session
     ) {
         MemberResponse memberResponse = memberService.login(loginRequest);
@@ -54,7 +55,7 @@ public class MemberController {
     /* 회원 가입*/
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<Void>> signup(
-            @ModelAttribute MemberRequest memberRequest
+            @Valid @ModelAttribute MemberRequest memberRequest
     ) {
         memberService.signup(memberRequest);
 

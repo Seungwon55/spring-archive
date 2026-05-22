@@ -4,13 +4,13 @@ import com.hello.board.dto.request.BoardRequest;
 import com.hello.board.dto.request.SearchCondition;
 import com.hello.board.dto.response.BoardDetailResponse;
 import com.hello.board.dto.response.BoardResponse;
-import com.hello.board.dto.response.MemberResponse;
 import com.hello.board.response.ApiResponse;
 import com.hello.board.response.PageResponse;
 import com.hello.board.service.BoardService;
 import com.hello.board.util.SessionManager;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
@@ -58,7 +58,7 @@ public class BoardController {
     /* 게시물 작성 */
     @PostMapping
     public ResponseEntity<ApiResponse<Void>> createBoard(
-            @ModelAttribute BoardRequest boardRequest,
+            @Valid @ModelAttribute BoardRequest boardRequest,
             HttpSession session
     ) {
         Integer sessionInfo = sessionManager.getSessionInfo(session);
@@ -87,7 +87,7 @@ public class BoardController {
     @PutMapping("/{bno}")
     public ResponseEntity<ApiResponse<Void>> updateBoard(
             @PathVariable Integer bno,
-            @ModelAttribute BoardRequest boardRequest,
+            @Valid @ModelAttribute BoardRequest boardRequest,
             HttpSession session
     ) {
         Integer sessionInfo = sessionManager.getSessionInfo(session);
