@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter @ToString
+@Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
 
@@ -45,5 +45,19 @@ public class Member {
         this.name = name;
         this.tel = tel;
         this.email = email;
+    }
+
+    /* StackOverFlow 방지 toString */
+    @Override
+    public String toString() {
+        return "Member{" +
+                "memberId=" + memberId +
+                ", loginId='" + loginId + '\'' +
+                ", password='" + password + '\'' +
+                ", name='" + name + '\'' +
+                ", tel='" + tel + '\'' +
+                ", email='" + email + '\'' +
+                ", regDate=" + regDate +
+                '}';
     }
 }

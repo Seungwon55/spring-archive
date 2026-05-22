@@ -4,9 +4,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
-/**
- * API 응답의 표준 형태를 정의하는 클래스입니다.
- */
+/* API 응답의 표준 형태를 정의하는 클래스 */
 @Getter
 @JsonPropertyOrder({"success", "code", "message", "data"})
 public class ApiResponse<T> {

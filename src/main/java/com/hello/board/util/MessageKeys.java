@@ -3,9 +3,7 @@ package com.hello.board.util;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
-/**
- * 공통 메시지 키 상수를 관리하는 유틸 클래스
- */
+/* 공통 메시지 키 상수를 관리하는 유틸 클래스 */
 @NoArgsConstructor(access = AccessLevel.PRIVATE) // 유틸 클래스 생성자 접근 제한
 public final class MessageKeys {
 
@@ -31,13 +29,12 @@ public final class MessageKeys {
 
     // 예외
     public static final String CUSTOM_EXCEPTION = "custom.exception";
-
     public static final String MEMBER_NOT_FOUND_EXCEPTION = "member.not.found.exception";
     public static final String MEMBER_LOGIN_FAILED_EXCEPTION = "member.login.failed.exception";
     public static final String MEMBER_LOGIN_REQUIRED_EXCEPTION = "member.login.required.exception";
-
     public static final String BOARD_NOT_FOUND_EXCEPTION = "board.not.found.exception";
     public static final String BOARD_ACCESS_DENIED_EXCEPTION = "board.access.denied.exception";
+    public static final String INVALID_OPTION_EXCEPTION = "searchCondition.invalid.option.exception";
 
     // 게시판
     public static final String BOARD_LIST_SUCCESS = "board.list.success";
